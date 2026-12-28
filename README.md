@@ -9,7 +9,7 @@ Live version: https://deck.joinvcp.com/
 2. Ask Claude Code to clone https://github.com/nelbinxav/vcp-webinar-deck and open the folder.
 3. Paste this as the first message:
 
-> Read CLAUDE.md, FACTS.md and FEEDBACK.md. Set up what the deck needs to build, build it, and open it so I can see it. Then go through list 1 in FEEDBACK.md with me, one item at a time, and make each change as I answer. After that I'll tell you my own edits. When I say I'm finished, tick off what we did in FEEDBACK.md, commit, and make a zip of the whole folder on my Desktop so I can send it back.
+> Read CLAUDE.md, FACTS.md and FEEDBACK.md. Set up what the deck needs to build, build it, and open it so I can see it. First ask me what I want to change, and make those edits one at a time, showing me each slide. Then go through list 1 in FEEDBACK.md with me, one item at a time. When I say I'm finished, tick off what we did in FEEDBACK.md, commit, and make a zip of the whole folder on my Desktop so I can send it back.
 
 After that, ask for changes in plain English, for example: "On slide 28, add the client's name and logo" or "Merge slides 50, 51 and 52".
 

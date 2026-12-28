@@ -14,6 +14,7 @@ Nothing below has been changed in the deck yet. Slide numbers are the original 5
 - [ ] **50** `s-next`: which guarantee goes here, and how should it be explained? The current one is on slide 52.
 - [ ] Which 10 slides to cut or merge (suggestion below).
 - [ ] Shaun's own notes from the first pass: add them here.
+- [ ] **Script blanks**, marked `[FILL]` in `deck/SCRIPT.md`: where Shaun is joining from (slide 1), Bea Hunter's company (slide 9), and the example figures (slide 27).
 
 ## 2. Team: after Shaun confirms
 
@@ -36,3 +37,7 @@ Shaun can do any of these too; tick it off so it is not done twice.
 ## Suggestion: 10 slides fewer (for Shaun to decide)
 Already asked for: remove 41; fold 51 and 52 into 50 (3 fewer).
 Suggested: fold 44 and 45 into 29 (the review); fold 42 into 10 (the calculator); drop 49 (a fourth booking slide close to 54); drop 39 and 53 (single-line slides); fold 36 into 32 (7 fewer).
+
+## Shaun's changes
+
+Filled in when Shaun finishes: slides changed, added, merged or removed, and open questions.
