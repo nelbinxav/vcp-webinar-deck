@@ -1,0 +1,176 @@
+/* Group E: profit and value slides 34 to 38, 40, 41. Every selector is scoped to a slide id. Prefix .ve- */
+
+/* ================= 34 s-leaks: three leak cards, each with a mini chart (shape only) ================= */
+#s-leaks .ve-leaks { position: absolute; left: 140px; top: 320px; width: 1640px; height: 560px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+#s-leaks .ve-lk { position: relative; box-sizing: border-box; padding: 36px 40px; display: flex; flex-direction: column; }
+#s-leaks .ve-lk-hd { display: flex; align-items: center; gap: 16px; }
+#s-leaks .ve-n { font: 600 24px/1 var(--font); letter-spacing: .06em; color: #0b4272; }
+#s-leaks .ve-lk-t { margin-top: 18px; min-height: 78px; font: 600 32px/1.2 var(--serif); color: #072036; letter-spacing: -.01em; }
+#s-leaks .ve-lk-ch { position: relative; margin-top: 22px; padding-top: 26px; border-top: 1px solid #d3dce5; flex: 1; display: flex; flex-direction: column; }
+#s-leaks .ve-lk-ch > .vz-cap { margin: 0 0 26px; }
+/* card 1: hours */
+#s-leaks .ve-hr { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+#s-leaks .ve-hr .vz-track { display: flex; height: 44px; }
+#s-leaks .ve-hr .vz-bar { height: 44px; }
+#s-leaks .ve-hr .ve-sold { width: 58%; border-radius: 8px 0 0 8px; }
+#s-leaks .ve-hr .ve-over { width: 42%; border-radius: 0 8px 8px 0; background: #9fbbd6; box-shadow: inset 2px 0 0 #fff; }
+#s-leaks .ve-gift { position: relative; margin-left: 58%; width: 42%; height: 14px; box-sizing: border-box; border: 2px solid #0b4272; border-top: 0; margin-top: -14px; }
+#s-leaks .ve-gift > span { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); white-space: nowrap; font: 650 20px/1 var(--font); color: #0b4272; }
+/* card 2: donut */
+#s-leaks .ve-donut { display: flex; align-items: center; gap: 30px; }
+#s-leaks .ve-dleg { display: flex; flex-direction: column; gap: 14px; font: 600 20px/1.2 var(--font); color: #3d5166; }
+#s-leaks .ve-dleg span { display: inline-flex; align-items: center; gap: 10px; }
+#s-leaks .ve-dleg i { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+#s-leaks .ve-dleg .vz-note { margin: 6px 0 0; font-size: 19px; }
+/* card 3: margin bars, all unknown */
+#s-leaks .ve-mbars { height: 200px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; align-items: end; border-bottom: 2px solid #c3cfdb; position: relative; margin-top: 8px; }
+#s-leaks .ve-mbars > div { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+#s-leaks .ve-mbars i { display: block; width: 100%; border-radius: 8px 8px 0 0; border: 2px dashed #9fbbd6; border-bottom: 0; box-sizing: border-box; background: #f5f7fa; }
+#s-leaks .ve-mbars em { font: 600 28px/1 var(--serif); font-style: normal; color: #0b4272; margin-bottom: 10px; }
+#s-leaks .ve-mbars span { position: absolute; bottom: -32px; font: 600 18px/1 var(--font); color: #6b7c8f; }
+
+/* ================= 35 s-less: quote left, before / after columns right (shape only) ================= */
+#s-less .ve-q { left: 204px; top: 440px; width: 620px; font-size: 44px; line-height: 1.27; }
+#s-less .ve-qs { position: absolute; left: 204px; top: 660px; width: 580px; margin: 0; padding-top: 24px; border-top: 2px solid #0b4272; font: 500 24px/1.4 var(--font); color: #3d5166; }
+#s-less .ve-ch { left: 900px; top: 320px; width: 880px; height: 580px; }
+#s-less .ve-ch .vz-legend { gap: 22px; font: 600 18px/1 var(--font); letter-spacing: 0; text-transform: none; color: #3d5166; }
+#s-less .ve-ch .vz-legend i { width: 16px; height: 16px; border-radius: 4px; }
+#s-less .ve-plot { position: relative; width: 800px; height: 450px; margin-top: 10px; }
+#s-less .ve-base { position: absolute; left: 0; width: 590px; top: 390px; height: 2px; background: #c3cfdb; }
+#s-less .ve-b { position: absolute; bottom: 60px; width: 116px; border-radius: 8px 8px 0 0; background: #072036; box-sizing: border-box; }
+#s-less .ve-t1 { left: 30px; height: 330px; overflow: hidden; }
+#s-less .ve-t1 .ve-cut { position: absolute; left: 0; right: 0; top: 0; height: 80px; background: #9fbbd6; border-bottom: 2px solid #fff; }
+#s-less .ve-p1 { left: 158px; height: 46px; background: #1f6aa8; }
+#s-less .ve-t2 { left: 336px; height: 250px; border-radius: 0; }
+#s-less .ve-ghost { left: 336px; bottom: 310px; height: 80px; background: transparent; border: 2px dashed #9fbbd6; border-bottom: 0; }
+#s-less .ve-p2 { left: 464px; height: 140px; background: #138b0f; }
+#s-less .ve-g { position: absolute; top: 410px; width: 244px; text-align: center; font: 600 26px/1 var(--serif); color: #072036; }
+#s-less .ve-g1 { left: 30px; } #s-less .ve-g2 { left: 336px; }
+#s-less .ve-lead { position: absolute; left: 0; top: 0; overflow: visible; }
+#s-less .ve-an { position: absolute; left: 600px; width: 200px; display: flex; flex-direction: column; gap: 6px; }
+#s-less .ve-an b { font: 650 22px/1.2 var(--font); color: #072036; }
+#s-less .ve-an span { font: 500 18px/1.35 var(--font); color: #6b7c8f; }
+#s-less .ve-an1 { top: 110px; } #s-less .ve-an2 { top: 250px; } #s-less .ve-an2 b { color: #138b0f; }
+
+/* ================= 36 s-profitplan: the 12-month plan as a gantt ================= */
+#s-profitplan .ve-gantt { left: 140px; top: 320px; width: 1640px; height: 560px; padding: 0; }
+#s-profitplan .ve-gh { position: absolute; left: 0; top: 34px; width: 100%; height: 30px; }
+#s-profitplan .ve-gh .vz-cap { position: absolute; top: 6px; margin: 0; }
+#s-profitplan .ve-gh-l { left: 44px; }
+#s-profitplan .ve-gh-r { left: 480px; width: 180px; text-align: center; color: #0b4272; }
+#s-profitplan .ve-gh-m { position: absolute; left: 660px; width: 940px; top: 0; display: grid; grid-template-columns: repeat(12, 1fr); }
+#s-profitplan .ve-gh-m span { text-align: center; font: 600 22px/30px var(--serif); color: #072036; font-variant-numeric: lining-nums tabular-nums; }
+#s-profitplan .ve-cols { position: absolute; left: 480px; width: 1120px; top: 76px; height: 374px; display: grid; grid-template-columns: 180px repeat(12, 1fr); pointer-events: none; }
+#s-profitplan .ve-cols::before { content: ''; background: #f5f7fa; border-radius: 8px; }
+#s-profitplan .ve-cols i { border-left: 1.5px solid #e6ecf2; }
+#s-profitplan .ve-row { position: absolute; left: 0; width: 100%; height: 108px; }
+#s-profitplan .ve-row + .ve-row::before { content: ''; position: absolute; left: 44px; right: 40px; top: -8px; height: 1px; background: #e6ecf2; }
+#s-profitplan .ve-ck { position: absolute; left: 44px; top: 26px; width: 48px; height: 48px; border-radius: 50%; background: #138b0f; display: grid; place-items: center; }
+#s-profitplan .ve-ck svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#s-profitplan .ve-rt { position: absolute; left: 116px; top: 16px; width: 350px; display: flex; flex-direction: column; gap: 6px; }
+#s-profitplan .ve-rt b { font: 600 32px/1.1 var(--serif); color: #072036; }
+#s-profitplan .ve-rt span { font: 500 18px/1.3 var(--font); color: #6b7c8f; }
+#s-profitplan .ve-gb { position: absolute; top: 28px; height: 44px; }
+#s-profitplan .ve-plan { left: 660px; width: 940px; height: 56px; top: 22px; display: flex; align-items: center; overflow: hidden; }
+#s-profitplan .ve-plan span { position: absolute; left: 24px; font: 600 21px/1 var(--font); color: #fff; white-space: nowrap; }
+#s-profitplan .ve-mark { position: absolute; left: 659px; top: 70px; width: 0; height: 384px; border-left: 2px dashed #0b4272; }
+#s-profitplan .ve-mcall { left: 684px; top: 112px; }
+#s-profitplan .ve-gfoot { position: absolute; left: 44px; right: 40px; top: 470px; margin: 0; padding-top: 24px; border-top: 1px solid #d3dce5; font: 500 22px/1.3 var(--font); color: #3d5166; }
+#s-profitplan .ve-gfoot b { color: #072036; font-weight: 650; }
+
+/* ================= 37 s-agency: quote left, profit line right ================= */
+#s-agency .ve-aq { position: absolute; left: 140px; top: 300px; width: 700px; height: 600px; box-sizing: border-box; padding: 44px 46px; justify-content: space-between; }
+#s-agency .ve-aq p { font-size: 28px; line-height: 1.45; }
+#s-agency .ve-ach { left: 868px; top: 300px; width: 912px; height: 600px; }
+#s-agency .ve-ach .vz-ph { margin-bottom: 22px; }
+#s-agency .ve-big { font: 600 64px/1 var(--serif); fill: #138b0f; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+#s-agency .ve-gtl { fill: #138b0f; }
+#s-agency .ve-brk { fill: none; stroke: #0b4272; stroke-width: 2; }
+#s-agency .ve-btl { fill: #0b4272; }
+#s-agency .ve-sep { stroke: #e6ecf2; stroke-width: 1.5; }
+#s-agency .ve-tcap { font: 650 18px var(--font); letter-spacing: .14em; text-transform: uppercase; fill: #6b7c8f; }
+#s-agency .ve-flag { fill: none; stroke: #138b0f; stroke-width: 2; stroke-dasharray: 4 6; }
+#s-agency .ve-acq { right: 40px; top: 84px; padding: 12px 18px; }
+#s-agency .ve-acq svg { width: 22px; height: 22px; fill: none; stroke: #138b0f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ================= 38 s-step3 (navy): the bands as a rising staircase, band 2 to 3 marked ================= */
+#s-step3 .ve-stairs { position: absolute; left: 140px; top: 300px; width: 1640px; height: 550px; }
+#s-step3 .ve-st { position: absolute; bottom: 0; width: 500px; box-sizing: border-box; padding: 30px 34px; display: flex; flex-direction: column; gap: 10px; border-radius: 18px 18px 6px 6px; }
+#s-step3 .ve-s1 { left: 0; height: 250px; }
+#s-step3 .ve-s2 { left: 570px; height: 370px; }
+#s-step3 .ve-s3 { left: 1140px; height: 510px; background: #fff; border-color: #fff; }
+#s-step3 .ve-bn { font: 650 18px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: #9fbbd6; }
+#s-step3 .ve-st b { font: 600 36px/1.15 var(--serif); color: #fff; letter-spacing: -.01em; }
+#s-step3 .ve-st p { margin: 2px 0 0; font: 400 23px/1.4 var(--font); color: rgba(255,255,255,.78); }
+#s-step3 .ve-sm { margin-top: auto; padding-top: 18px; border-top: 1px solid #1d4466; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+#s-step3 .ve-sm span { font: 500 20px/1.2 var(--font); color: rgba(255,255,255,.72); }
+#s-step3 .ve-sm em { font: 600 28px/1 var(--serif); font-style: normal; color: #fff; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+#s-step3 .ve-s3 .ve-bn { color: #0b4272; } #s-step3 .ve-s3 b { color: #072036; } #s-step3 .ve-s3 p { color: #3d5166; }
+#s-step3 .ve-s3 .ve-sm { border-top-color: #d3dce5; } #s-step3 .ve-s3 .ve-sm span { color: #3d5166; } #s-step3 .ve-s3 .ve-sm em { color: #0b4272; }
+#s-step3 .ve-mv { stroke: #9fbbd6; stroke-width: 3; stroke-dasharray: 2 10; }
+#s-step3 .ve-ah { fill: #9fbbd6; }
+#s-step3 .ve-mvl { position: absolute; left: 820px; top: 418px; width: 220px; text-align: right; font: 650 20px/1.2 var(--font); letter-spacing: .02em; color: #9fbbd6; }
+#s-step3 .ve-buy { margin-top: 26px; padding: 20px 22px; border-radius: 14px; background: #eef3f8; display: flex; flex-direction: column; gap: 8px; }
+#s-step3 .ve-s3 .ve-buy p { margin: 0; font: 500 21px/1.4 var(--font); color: #072036; }
+#s-step3 .ve-half { position: absolute; left: 140px; top: 340px; width: 560px; margin: 0; font: 400 32px/1.35 var(--serif); color: rgba(255,255,255,.82); }
+#s-step3 .ve-half span { display: block; color: #fff; font-weight: 600; white-space: nowrap; }
+
+/* ================= 40 s-four: a calm value curve across the four stages, foundations kept ================= */
+#s-four .ve-curve { position: absolute; left: 140px; top: 290px; }
+#s-four .ve-vcap { font: 650 18px var(--font); letter-spacing: .14em; text-transform: uppercase; fill: #6b7c8f; }
+#s-four .ve-drop path { stroke: #9fbbd6; stroke-width: 2; stroke-dasharray: 3 7; fill: none; }
+#s-four .ve-curve g[data-a="stagger-pop"] > g { transform-box: fill-box; transform-origin: center; }
+#s-four .ve-nd { fill: #fff; stroke: #0b4272; stroke-width: 4; }
+#s-four .ve-nd.dk { fill: #072036; stroke: #072036; }
+#s-four .ve-ndt { font: 650 26px var(--font); fill: #0b4272; text-anchor: middle; }
+#s-four .ve-ndt.dk { fill: #fff; }
+#s-four .ve-four { position: absolute; left: 140px; top: 604px; width: 1640px; display: grid; grid-template-columns: repeat(4, 1fr); }
+#s-four .ve-four > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 0 30px; }
+#s-four .ve-four b { font: 600 48px/1 var(--serif); color: #072036; letter-spacing: -.01em; }
+#s-four .ve-four span { font: 500 21px/1.35 var(--font); color: #3d5166; max-width: 320px; }
+#s-four .ve-found { top: 790px; height: 110px; }
+#s-four .ve-zone path { stroke: #e6ecf2; stroke-width: 1.5; fill: none; }
+#s-four .ve-four span { max-width: 360px; }
+#s-four .ve-four > div + div { border-left: 1.5px solid #e6ecf2; }
+
+/* ================= 41 s-bandmove: value as an area, profit (width) x multiple (height), three click states ================= */
+#s-bandmove .x-lad { left: 140px; top: 400px; width: 600px; gap: 12px; }
+#s-bandmove .x-lad .x-r { grid-template-columns: 112px 1fr; grid-template-rows: auto auto; column-gap: 18px; row-gap: 8px; padding: 22px 28px; min-height: 112px; box-sizing: border-box; align-content: center; }
+#s-bandmove .x-lad .x-r b { grid-row: 1 / 3; font-size: 28px; }
+#s-bandmove .x-lad .x-r span { font-size: 22px; }
+#s-bandmove .x-lad .x-r em { text-align: left; font-size: 22px; }
+#s-bandmove .x-bm { left: 780px; top: 400px; width: 1000px; height: 500px; padding: 30px 40px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; column-gap: 30px; row-gap: 10px; align-items: center; }
+#s-bandmove .x-bm .x-k { grid-column: 1 / 3; font-size: 18px; }
+#s-bandmove .x-bm b { font-size: 54px; white-space: nowrap; }
+#s-bandmove .x-bm p { font-size: 21px; line-height: 1.35; max-width: 480px; }
+#s-bandmove .ve-amw { grid-column: 1 / 3; align-self: end; position: relative; height: 340px; margin-bottom: -6px; }
+#s-bandmove .ve-am { position: absolute; left: 0; top: 0; }
+#s-bandmove .ve-am .ve-bd { stroke: #c9d9e8; stroke-width: 1.5; stroke-dasharray: 3 6; }
+#s-bandmove .ve-am .ve-bl { font: 650 18px var(--font); letter-spacing: .12em; text-transform: uppercase; fill: #6b7c8f; }
+#s-bandmove .ve-am .ve-ax { font: 600 18px var(--font); letter-spacing: .1em; text-transform: uppercase; fill: #6b7c8f; }
+#s-bandmove .ve-am .ve-dim { fill: #6b7c8f; }
+#s-bandmove .ve-am .ve-as { fill: #0b4272; }
+#s-bandmove .ve-am .ve-ar { fill: #c9d9e8; }
+#s-bandmove .ve-am .ve-ghost { fill: none; stroke: #0b4272; stroke-width: 2.5; stroke-dasharray: 7 6; }
+#s-bandmove .ve-am .ve-bs { stroke: rgba(19,139,15,.55); stroke-width: 2; }
+#s-bandmove .ve-am .ve-br { fill: #f3f9f2; stroke: rgba(19,139,15,.55); stroke-width: 2; stroke-dasharray: 6 6; }
+#s-bandmove .ve-am .ve-vl { font: 600 24px var(--serif); fill: #fff; font-variant-numeric: lining-nums tabular-nums; }
+#s-bandmove .ve-am .ve-vl.g { fill: #0d5c0a; font-size: 30px; }
+#s-bandmove .ve-side { position: absolute; right: 0; top: 30px; width: 214px; display: flex; flex-direction: column; gap: 16px; font: 600 19px/1.25 var(--font); color: #3d5166; }
+#s-bandmove .ve-side > b { font: 650 19px/1.3 var(--font); color: #072036; padding-bottom: 14px; border-bottom: 1px solid #d3dce5; }
+#s-bandmove .ve-side span { display: flex; align-items: center; gap: 12px; }
+#s-bandmove .ve-side i { width: 20px; height: 20px; border-radius: 4px; flex: none; box-sizing: border-box; }
+#s-bandmove .ve-side i.vs { background: #0b4272; } #s-bandmove .ve-side i.vt { background: #c9d9e8; }
+#s-bandmove .ve-side i.vg { background: repeating-linear-gradient(45deg, rgba(19,139,15,.35) 0 4px, #e9f5e8 4px 8px); border: 2px solid rgba(19,139,15,.55); }
+#s-bandmove .ve-side i.vo { border: 2px dashed #0b4272; }
+#s-bandmove .ve-sum { gap: 0; }
+#s-bandmove .ve-sum > div { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid #d3dce5; }
+#s-bandmove .ve-sum > div:last-child { border-bottom: 0; }
+#s-bandmove .ve-sum em { font: 650 18px/1 var(--font); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: #6b7c8f; }
+#s-bandmove .ve-sum b { font: 600 27px/1.15 var(--serif); color: #072036; white-space: normal; }
+#s-bandmove .ve-sum b.gr { color: #138b0f; }
+/* caps labels at the 18px screen-share minimum */
+#s-leaks .vz-cap, #s-profitplan .vz-cap { font-size: 18px; }
+/* critic fixes: the shape on 35 is not a result; checks on 36 are not results */
+#s-less .ve-p2 { background: var(--vz-blue); } #s-less .ve-an2 b { color: var(--vz-blue); }
+#s-profitplan .ve-ck { background: var(--vz-blue); }

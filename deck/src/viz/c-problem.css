@@ -1,0 +1,128 @@
+/* Group C: the problem and step 1 (slides 17 s-blind, 18 s-runs, 20 s-need, 22 s-step1, 23 s-rovers, 24 s-chain, 25 s-ebitda).
+   Every selector is scoped to one of those slide ids; invented classes carry the .vc- prefix. */
+
+/* ===================== 17 s-blind: instrument panel, every gauge reads "?" ===================== */
+#s-blind .x-quote { font-size: 50px; }
+#s-blind .x-dl li { font-size: 30px; }
+#s-blind .x-lede { font-size: 30px; padding-left: 28px; border-left: 4px solid var(--vz-blue); box-sizing: border-box; color: var(--vz-navy); }
+#s-blind .vc-cockpit { left: 1000px; top: 200px; width: 780px; height: 720px; padding: 36px 40px; }
+#s-blind .vc-gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+#s-blind .vc-g { box-sizing: border-box; height: 280px; padding: 26px 22px 22px; border-radius: 14px; background: #0d2c47; border: 1px solid #1d4466; display: flex; flex-direction: column; align-items: center; }
+#s-blind .vc-g svg { width: 250px; height: 150px; }
+#s-blind .vc-g b { margin-top: 10px; font: 650 22px/1.2 var(--font); color: #fff; }
+#s-blind .vc-g small { margin-top: 6px; font: 600 18px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--vz-sky); opacity: .75; }
+#s-blind .vc-gtrack { fill: none; stroke: rgba(255,255,255,.10); stroke-width: 16; stroke-linecap: round; }
+#s-blind .vc-gunk { fill: none; stroke: var(--vz-sky); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; opacity: .55; }
+#s-blind .vc-gtick line { stroke: rgba(255,255,255,.38); stroke-width: 2; stroke-linecap: round; }
+#s-blind .vc-gpiv { fill: #072036; stroke: var(--vz-sky); stroke-width: 3; }
+#s-blind .vc-gq { font: 600 84px/1 var(--serif) !important; fill: #fff; }
+#s-blind .vc-gneedle { stroke: rgba(159,187,214,.45); stroke-width: 5; stroke-linecap: round; fill: none; }
+
+/* ===================== 18 s-runs: hub and spoke, every function wired through the owner ===================== */
+#s-runs .x-quote { font-size: 54px; }
+#s-runs .x-dl li { font-size: 32px; }
+#s-runs .vc-hubp { left: 850px; top: 350px; width: 930px; height: 580px; padding: 28px 34px; }
+#s-runs .vc-orbit { fill: none; stroke: var(--vz-mist); stroke-width: 2; stroke-dasharray: 3 10; }
+#s-runs .vc-wd { fill: var(--vz-blue); stroke: none; }
+#s-runs .vc-hub { position: absolute; width: 192px; height: 192px; border-radius: 50%; background: var(--vz-navy); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 14px rgba(11,66,114,.10), 0 0 0 30px rgba(11,66,114,.05), 0 30px 50px -24px rgba(7,32,54,.6); }
+#s-runs .vc-hub b { font: 600 46px/1 var(--serif); }
+#s-runs .vc-hub small { margin-top: 8px; font: 600 18px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--vz-sky); }
+#s-runs .vc-sp { width: 236px; height: 72px; padding: 0 18px 0 12px; display: flex; align-items: center; gap: 14px; font: 600 25px/1 var(--font); }
+#s-runs .vc-sp .x-ic { width: 46px; height: 46px; border-radius: 10px; flex: none; }
+#s-runs .vc-sp .x-ic svg { width: 26px; height: 26px; }
+
+/* ===================== 20 s-need: two equation rows, the doubling animated ===================== */
+#s-need .vc-eq { left: 140px; top: 380px; width: 1080px; height: 530px; padding: 36px 44px; }
+#s-need .vc-row { position: absolute; left: 44px; right: 44px; height: 132px; }
+#s-need .vc-rl { position: absolute; left: 0; top: 0; bottom: 0; width: 150px; display: flex; align-items: center; font: 650 18px/1.3 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--vz-sky); }
+#s-need .vc-cell { position: absolute; top: 0; height: 132px; box-sizing: border-box; padding: 24px 24px; border-radius: 14px; background: #0d2c47; border: 1px solid #1d4466; display: flex; flex-direction: column; justify-content: space-between; }
+#s-need .vc-cell b { font: 600 32px/1 var(--serif); color: #fff; white-space: nowrap; }
+#s-need .vc-cell small { font: 500 18px/1.2 var(--font); color: rgba(255,255,255,.62); }
+#s-need .vc-cell.vc-on { border: 2px solid var(--vz-sky); background: #0f3253; }
+#s-need .vc-c1 { left: 170px; width: 250px; }
+#s-need .vc-c2 { left: 480px; width: 190px; }
+#s-need .vc-c3 { left: 730px; width: 262px; }
+#s-need .vc-op { position: absolute; top: 0; width: 60px; height: 132px; display: grid; place-items: center; font: 500 44px/1 var(--serif); color: var(--vz-sky); }
+#s-need .vc-bars { display: flex; gap: 4px; height: 18px; }
+#s-need .vc-bars i { display: block; height: 18px; border-radius: 4px; }
+#s-need .vc-pb { background: var(--vz-sky); }
+#s-need .vc-vb { background: #fff; }
+#s-need .vc-bars i.vc-add { opacity: .9; }
+#s-need .vc-mid { position: absolute; left: 44px; right: 44px; height: 52px; }
+#s-need .vc-x2 { position: absolute; top: 0; height: 52px; display: flex; align-items: center; gap: 10px; transform: translateX(-50%); font: 600 26px/1 var(--serif); color: #fff; }
+#s-need .vc-x2::before { content: ''; width: 2px; height: 40px; background: var(--vz-sky); }
+#s-need .vc-same { position: absolute; top: 0; height: 52px; display: flex; align-items: center; transform: translateX(-50%); font: 600 18px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); white-space: nowrap; }
+#s-need .vc-steps { left: 1260px; top: 380px; width: 520px; grid-template-columns: 1fr; gap: 20px; }
+#s-need .vc-steps .x-tile { height: 163px; box-sizing: border-box; padding: 30px 34px; justify-content: center; }
+
+/* ===================== 22 s-step1: the three cards become a precision scale ===================== */
+#s-step1 .vc-axis { position: absolute; left: 140px; top: 378px; width: 1640px; display: flex; align-items: center; gap: 22px; font: 650 18px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--vz-sky); }
+#s-step1 .vc-axis i { flex: 1; height: 2px; background: rgba(159,187,214,.45); position: relative; }
+#s-step1 .vc-axis i::after { content: ''; position: absolute; right: -2px; top: -6px; border: 7px solid transparent; border-left: 11px solid rgba(159,187,214,.8); border-right: 0; }
+#s-step1 .vc-scale { top: 426px; }
+#s-step1 .vc-scale .x-tile { height: 380px; box-sizing: border-box; padding: 36px 36px 34px; }
+#s-step1 .vc-meter { margin-top: auto; display: flex; flex-direction: column; gap: 14px; }
+#s-step1 .vc-trk { position: relative; height: 34px; border-radius: 8px; background: rgba(255,255,255,.06);
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, transparent 2px 10%); background-size: 100% 10px; background-repeat: no-repeat; background-position: 0 100%; }
+#s-step1 .vc-band { position: absolute; top: 6px; bottom: 6px; border-radius: 6px; background: rgba(159,187,214,.34); box-shadow: inset 0 0 0 2px rgba(159,187,214,.55); }
+#s-step1 .vc-pin { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--vz-blue); }
+#s-step1 .vc-pin::before { content: ''; position: absolute; left: 50%; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--vz-blue); box-shadow: 0 0 0 5px rgba(11,66,114,.16); }
+#s-step1 .vc-meter small { font: 650 18px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--vz-sky); }
+#s-step1 .x-tile.x-hi .vc-trk { background-color: var(--vz-ice); background-image: repeating-linear-gradient(90deg, rgba(11,66,114,.30) 0 2px, transparent 2px 10%); }
+#s-step1 .x-tile.x-hi .vc-meter small { color: var(--vz-blue); }
+
+/* ===================== 23 s-rovers: range bars on one £ axis ===================== */
+#s-rovers .vc-deal { position: absolute; left: 140px; top: 290px; width: 1640px; height: 112px; box-sizing: border-box; padding: 0 44px; display: flex; align-items: center; gap: 0; }
+#s-rovers .vc-deal > div { display: flex; flex-direction: column; gap: 10px; padding: 0 44px; border-left: 1px solid var(--vz-line); }
+#s-rovers .vc-deal > div:first-child { padding-left: 0; border-left: 0; flex: 1; }
+#s-rovers .vc-deal b { font: 600 34px/1 var(--serif); color: var(--vz-navy); font-variant-numeric: lining-nums tabular-nums; }
+#s-rovers .vc-ppl { display: flex; align-items: center; gap: 8px; }
+#s-rovers .vc-ppl .x-ic { width: 36px; height: 36px; border-radius: 50%; }
+#s-rovers .vc-ppl .x-ic svg { width: 22px; height: 22px; }
+#s-rovers .vc-ppl b { margin-left: 10px; }
+#s-rovers .vc-rng { left: 140px; top: 432px; width: 1640px; height: 470px; padding: 0; }
+#s-rovers .vc-rsvg { position: absolute; left: 0; top: 0; width: 1640px; height: 470px; }
+#s-rovers .vc-gap { fill: var(--vz-ice); }
+#s-rovers .vc-gapl { stroke: var(--vz-sky); stroke-width: 2; stroke-dasharray: 4 6; }
+#s-rovers .vc-gapt { font: 650 22px var(--font) !important; fill: var(--vz-blue); letter-spacing: .1em; text-transform: uppercase; }
+#s-rovers .vc-ref { stroke: var(--vz-navy); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .55; }
+#s-rovers .vc-reft { font: 650 19px var(--font) !important; fill: var(--vz-mute); }
+#s-rovers .vc-rl { position: absolute; left: 40px; width: 280px; display: flex; flex-direction: column; gap: 8px; }
+#s-rovers .vc-rl span { font: 600 18px/1.2 var(--font); color: var(--vz-mute); }
+#s-rovers .vc-rl b { font: 600 38px/1 var(--serif); color: var(--vz-blue); font-variant-numeric: lining-nums tabular-nums; }
+#s-rovers .vc-rl b.vc-want { color: var(--vz-dim); text-decoration-color: var(--vz-sky); text-decoration: line-through; text-decoration-thickness: 3px; }
+#s-rovers .vc-bw, #s-rovers .vc-bb { position: absolute; height: 56px; }
+
+/* ===================== 24 s-chain and 25 s-ebitda: waterfalls (shape only) ===================== */
+#s-chain .vc-wf { left: 140px; top: 290px; width: 1640px; height: 540px; padding: 0; }
+#s-ebitda .vc-wf { left: 140px; top: 380px; width: 1000px; height: 530px; padding: 0; }
+#s-ebitda .vc-wf .vz-ph { position: absolute; left: 40px; top: 34px; margin: 0; }
+#s-chain .vc-wsvg, #s-ebitda .vc-wsvg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#s-chain .vc-wb, #s-ebitda .vc-wb { position: absolute; box-sizing: border-box; border-radius: 8px 8px 0 0; background: var(--vz-blue); display: grid; place-items: center; }
+#s-chain .vc-wb.nv, #s-ebitda .vc-wb.nv { background: var(--vz-navy); }
+#s-chain .vc-wb.bl, #s-ebitda .vc-wb.bl { background: var(--vz-blue); }
+#s-chain .vc-wb.sky, #s-ebitda .vc-wb.sky { background: var(--vz-sky); }
+#s-chain .vc-wb.mist, #s-ebitda .vc-wb.mist { background: var(--vz-mist); box-shadow: inset 0 0 0 2px var(--vz-sky); }
+#s-chain .vc-wb.gr { background: var(--vz-green); }
+#s-chain .vc-wb.ghost { background: transparent; border: 2px dashed var(--vz-sky); }
+#s-chain .vc-wb.vc-pm, #s-ebitda .vc-wb.vc-pm { border-radius: 8px; }
+#s-chain .vc-blk { border-radius: 6px; }
+#s-chain .vc-wb > span, #s-ebitda .vc-wb > span { font: 500 40px/1 var(--serif); color: var(--vz-blue); }
+#s-chain .vc-wb.sky > span { color: var(--vz-navy); }
+#s-chain .vc-con, #s-ebitda .vc-con { stroke: var(--vz-dim); stroke-width: 1.5; stroke-dasharray: 3 6; }
+#s-chain .vc-ann { position: absolute; text-align: center; display: flex; justify-content: center; font: 650 18px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--vz-blue); white-space: nowrap; }
+#s-chain .vc-op { position: absolute; width: 38px; height: 38px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 2px solid var(--vz-line); display: grid; place-items: center; font: 500 24px/1 var(--serif); color: var(--vz-blue); }
+#s-chain .vc-lab, #s-ebitda .vc-lab { position: absolute; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+#s-chain .vc-lab b, #s-ebitda .vc-lab b { font: 600 26px/1.15 var(--serif); color: var(--vz-navy); }
+#s-chain .vc-lab small { font: 500 18px/1.25 var(--font); color: var(--vz-dim); }
+#s-chain .vc-lab.vc-res b { color: var(--vz-green); }
+#s-chain .vc-q { top: 856px; width: 1640px; font-size: 28px; }
+#s-ebitda .vc-vf { left: 1180px; top: 380px; width: 600px; height: 530px; padding: 34px 40px; }
+#s-ebitda .vc-vf .vz-note { margin: -8px 0 36px; }
+#s-ebitda .vc-fx { position: absolute; left: 40px; right: 40px; bottom: 34px; padding-top: 24px; border-top: 1px solid var(--vz-line); display: flex; align-items: center; gap: 14px; font: 600 26px/1 var(--serif); color: var(--vz-navy); }
+#s-ebitda .vc-fx i { font-style: normal; color: var(--vz-sky); font-weight: 500; }
+#s-ebitda .vc-vr { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; }
+#s-ebitda .vc-vr .vz-track { height: 56px; }
+#s-ebitda .vc-vr .vz-bar { position: absolute; left: 0; top: 0; }
+#s-ebitda .vc-lost { position: absolute; top: 0; height: 56px; box-sizing: border-box; border: 2px dashed var(--vz-sky); border-left: 0; border-radius: 0 8px 8px 0; display: grid; place-items: center; }
+#s-ebitda .vc-lost span { font: 650 18px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--vz-dim); }

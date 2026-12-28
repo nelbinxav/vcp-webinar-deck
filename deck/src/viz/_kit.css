@@ -1,0 +1,106 @@
+/* VCP visualisation kit: the shared primitives every slide group builds on (loaded before src/viz/<group>.css).
+   Brand only: navy #072036, the one accent #0b4272 (and its lighter tints), green #138b0f for results only, line #d3dce5,
+   surface #f5f7fa, white. No gradients on data, no red, no gold. Type: Source Serif 4 for numbers and headings, Libre Franklin for labels.
+   Stage is 1920 x 1080; content sits between left:140px and right:140px, below the headline (top ~330px) and above the caveat (top 952px). */
+:root {
+  --vz-navy: #072036; --vz-blue: #0b4272; --vz-blue2: #1f6aa8; --vz-sky: #9fbbd6; --vz-sky2: #c9d9e8; --vz-mist: #e6ecf2;
+  --vz-ice: #eef3f8; --vz-line: #d3dce5; --vz-green: #138b0f; --vz-green-bg: #e9f5e8; --vz-mute: #3d5166; --vz-dim: #6b7c8f;
+  --vz-sh: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(7,32,54,.05), 0 28px 56px -32px rgba(7,32,54,.34);
+  --vz-hatch: repeating-linear-gradient(135deg, rgba(11,66,114,.16) 0 7px, rgba(11,66,114,.04) 7px 14px);
+  --vz-hatch-g: repeating-linear-gradient(135deg, rgba(19,139,15,.22) 0 7px, rgba(19,139,15,.06) 7px 14px);
+}
+
+/* ---------- panels ---------- */
+.vx .vz-panel { position: absolute; background: #fff; border: 1px solid var(--vz-line); border-radius: 18px; box-shadow: var(--vz-sh); box-sizing: border-box; padding: 34px 40px; }
+.vx .vz-panel.vz-dark { background: var(--vz-navy); border-color: var(--vz-navy); color: #fff; }
+.vx .vz-ph { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 0 22px; font: 650 18px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--vz-blue); }
+.vx .vz-dark .vz-ph { color: var(--vz-sky); }
+.vx .vz-ph small { font: 500 18px/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--vz-dim); }
+
+/* ---------- type ---------- */
+.vx .vz-lbl { font: 600 20px/1.25 var(--font); color: var(--vz-mute); letter-spacing: .01em; }
+.vx .vz-cap { font: 650 18px/1.2 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--vz-dim); }
+.vx .vz-num { font: 600 56px/1 var(--serif); color: var(--vz-navy); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
+.vx .vz-num.sm { font-size: 40px; } .vx .vz-num.lg { font-size: 80px; } .vx .vz-num.gr { color: var(--vz-green); } .vx .vz-num.bl { color: var(--vz-blue); }
+.vx .vz-dark .vz-num { color: #fff; } .vx .vz-dark .vz-lbl { color: rgba(255,255,255,.75); }
+.vx .vz-note { font: 500 19px/1.35 var(--font); color: var(--vz-dim); }
+
+/* ---------- SVG chart marks (use inside <svg>) ---------- */
+.vx .vz-svg { display: block; overflow: visible; }
+.vx .vz-svg text { font-family: var(--font); }
+.vx .vz-grid { stroke: var(--vz-mist); stroke-width: 1.5; fill: none; }
+.vx .vz-axis { stroke: #c3cfdb; stroke-width: 2; fill: none; }
+.vx .vz-tick { font: 500 18px var(--font); fill: var(--vz-dim); }
+.vx .vz-tl { font: 650 20px var(--font); fill: var(--vz-navy); }
+.vx .vz-line { fill: none; stroke: var(--vz-blue); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.vx .vz-line.nv { stroke: var(--vz-navy); } .vx .vz-line.sky { stroke: var(--vz-sky); } .vx .vz-line.gr { stroke: var(--vz-green); }
+.vx .vz-line.dash { stroke-dasharray: 2 12; }
+.vx .vz-area { fill: rgba(11,66,114,.08); stroke: none; }
+.vx .vz-area.gr { fill: rgba(19,139,15,.10); }
+.vx .vz-dot { fill: #fff; stroke: var(--vz-blue); stroke-width: 4; }
+.vx .vz-dot.nv { stroke: var(--vz-navy); } .vx .vz-dot.gr { stroke: var(--vz-green); }
+.vx .vz-lead { stroke: var(--vz-sky); stroke-width: 2; fill: none; stroke-dasharray: 4 6; }
+
+/* ---------- HTML bars (horizontal by default; add .v for vertical) ---------- */
+.vx .vz-bar { position: relative; height: 56px; border-radius: 8px; background: var(--vz-blue); }
+.vx .vz-bar.nv { background: var(--vz-navy); } .vx .vz-bar.sky { background: var(--vz-sky); } .vx .vz-bar.mist { background: var(--vz-mist); }
+.vx .vz-bar.gr { background: var(--vz-green); }
+.vx .vz-bar.proj { background: var(--vz-hatch); box-shadow: inset 0 0 0 2px rgba(11,66,114,.45); }   /* projected, not achieved */
+.vx .vz-bar.proj.gr { background: var(--vz-hatch-g); box-shadow: inset 0 0 0 2px rgba(19,139,15,.55); }
+.vx .vz-bar.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--vz-sky); border: 0; }
+.vx .vz-track { position: relative; background: var(--vz-ice); border-radius: 8px; }
+
+/* ---------- dimension bracket: a measured span with a label (horizontal .h or vertical .v) ---------- */
+.vx .vz-brk { position: absolute; color: var(--vz-blue); font: 650 20px/1.2 var(--font); }
+.vx .vz-brk.h { height: 18px; border: 2px solid currentColor; border-top: 0; }
+.vx .vz-brk.h > span { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); white-space: nowrap; }
+.vx .vz-brk.v { width: 18px; border: 2px solid currentColor; border-left: 0; }
+.vx .vz-brk.v > span { position: absolute; left: 34px; top: 50%; transform: translateY(-50%); white-space: nowrap; }
+.vx .vz-brk.gr { color: var(--vz-green); }
+
+/* ---------- callout: an annotation chip, optionally with a leader dot ---------- */
+.vx .vz-call { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; background: #fff; border: 1px solid var(--vz-line); border-radius: 10px; box-shadow: var(--vz-sh); font: 600 20px/1.25 var(--font); color: var(--vz-navy); white-space: nowrap; }
+.vx .vz-call.dk { background: var(--vz-navy); border-color: var(--vz-navy); color: #fff; }
+.vx .vz-call.gr { color: var(--vz-green); border-color: rgba(19,139,15,.35); background: var(--vz-green-bg); }
+.vx .vz-call i { width: 10px; height: 10px; border-radius: 50%; background: var(--vz-blue); flex: none; }
+
+/* ---------- chips and legends ---------- */
+.vx .vz-chip { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 8px; background: var(--vz-ice); color: var(--vz-blue); font: 650 19px/1 var(--font); }
+.vx .vz-chip.dk { background: var(--vz-navy); color: #fff; } .vx .vz-chip.gr { background: var(--vz-green-bg); color: var(--vz-green); }
+.vx .vz-legend { display: flex; gap: 28px; font: 600 19px/1 var(--font); color: var(--vz-mute); }
+.vx .vz-legend span { display: inline-flex; align-items: center; gap: 10px; }
+.vx .vz-legend i { width: 22px; height: 10px; border-radius: 3px; background: var(--vz-blue); }
+
+/* ---------- diagram nodes and connectors ---------- */
+.vx .vz-node { position: absolute; box-sizing: border-box; padding: 20px 24px; background: #fff; border: 1px solid var(--vz-line); border-radius: 14px; box-shadow: var(--vz-sh); font: 600 24px/1.2 var(--serif); color: var(--vz-navy); }
+.vx .vz-node small { display: block; margin-top: 6px; font: 500 18px/1.3 var(--font); color: var(--vz-dim); }
+.vx .vz-node.hi { border: 2px solid var(--vz-blue); } .vx .vz-node.dk { background: var(--vz-navy); border-color: var(--vz-navy); color: #fff; }
+.vx .vz-node.dk small { color: rgba(255,255,255,.7); }
+.vx .vz-wires { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; overflow: visible; }  /* full-stage SVG for connectors: draw in stage coordinates */
+.vx .vz-wire { fill: none; stroke: var(--vz-sky); stroke-width: 2.5; stroke-linecap: round; }
+.vx .vz-wire.bl { stroke: var(--vz-blue); } .vx .vz-wire.dash { stroke-dasharray: 3 9; }
+.vx .vz-arrow { fill: var(--vz-sky); } .vx .vz-arrow.bl { fill: var(--vz-blue); }
+
+/* ---------- document page mockup (A4 ratio 1:1.414) ---------- */
+.vx .vz-doc { position: absolute; box-sizing: border-box; aspect-ratio: 1 / 1.414; background: #fff; border: 1px solid var(--vz-line); border-radius: 6px; box-shadow: 0 2px 4px rgba(7,32,54,.06), 0 30px 60px -30px rgba(7,32,54,.4); padding: 8% 9%; overflow: hidden; }
+.vx .vz-doc .r { height: 8px; border-radius: 4px; background: var(--vz-mist); margin: 0 0 10px; }
+.vx .vz-doc .r.b { background: var(--vz-sky2); } .vx .vz-doc .r.n { background: var(--vz-navy); height: 12px; }
+.vx .vz-doc h5 { margin: 0 0 10px; font: 600 22px/1.15 var(--serif); color: var(--vz-navy); }
+.vx .vz-doc .vz-cap { font-size: 12px; }
+
+/* ---------- browser frame ---------- */
+.vx .vz-browser { position: absolute; box-sizing: border-box; background: #fff; border: 1px solid var(--vz-line); border-radius: 14px; box-shadow: var(--vz-sh); overflow: hidden; }
+.vx .vz-browser > .bar { height: 48px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #f3f6f9; border-bottom: 1px solid var(--vz-line); }
+.vx .vz-browser > .bar i { width: 12px; height: 12px; border-radius: 50%; background: #d3dce5; }
+.vx .vz-browser > .bar span { margin-left: 18px; flex: 1; max-width: 520px; height: 28px; border-radius: 7px; background: #fff; border: 1px solid var(--vz-line); font: 500 15px/28px var(--font); color: var(--vz-mute); padding: 0 12px; }
+.vx .vz-browser > .bd { padding: 28px 32px; }
+
+/* ---------- section stepper (Step 1 / 2 / 3 on the section slides) ---------- */
+.vx .vz-stepper { position: absolute; display: flex; align-items: center; gap: 16px; font: 650 18px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+.vx .vz-stepper b { display: inline-flex; align-items: center; gap: 10px; color: rgba(255,255,255,.45); font-weight: 650; }
+.vx .vz-stepper b i { width: 34px; height: 34px; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; font-style: normal; letter-spacing: 0; }
+.vx .vz-stepper b.on { color: #fff; } .vx .vz-stepper b.on i { background: #fff; color: var(--vz-navy); border-color: #fff; }
+.vx .vz-stepper b.done { color: var(--vz-sky); }
+.vx .vz-stepper u { width: 60px; height: 2px; background: rgba(255,255,255,.25); text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) { .vx [class*="vz-"] { animation: none !important; transition: none !important; } }

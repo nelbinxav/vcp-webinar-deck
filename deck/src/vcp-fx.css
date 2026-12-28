@@ -1,0 +1,109 @@
+/* VCP lights and motion layer, loaded after vcp.css. CSS only: ambient light on every slide, a navy "aurora" for the title,
+   section and statement slides, the transition light sweep in VCP colours, a shine on highlight cards, and glow on results.
+   Everything here is transform/opacity/background only, so it stays smooth over a screen share. Reduced motion turns it off. */
+
+/* ---------- ambient light on the light slides ---------- */
+.vx { isolation: isolate; }
+.vx::before {
+  content: ''; position: absolute; inset: -12%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 46% at 88% 6%, rgba(11,66,114,.11), rgba(11,66,114,0) 70%),
+    radial-gradient(38% 42% at 4% 100%, rgba(159,187,214,.07), rgba(159,187,214,0) 70%),
+    radial-gradient(30% 34% at 62% 70%, rgba(159,187,214,.10), rgba(159,187,214,0) 70%);
+  animation: vxDrift 26s ease-in-out infinite alternate;
+}
+.vx::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .55;
+  background-image: linear-gradient(rgba(7,32,54,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(7,32,54,.035) 1px, transparent 1px);
+  background-size: 80px 80px;
+  -webkit-mask-image: radial-gradient(70% 60% at 85% 10%, #000, transparent 75%); mask-image: radial-gradient(70% 60% at 85% 10%, #000, transparent 75%);
+}
+@keyframes vxDrift { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-3%,2%,0) scale(1.06); } }
+
+/* headline accent: a quiet blue gradient instead of flat colour */
+.vx .t .a .wi { background: linear-gradient(95deg, #0b4272 10%, #1f6aa8 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* cards: a lit top edge and a deeper, softer shadow */
+.vx .card { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(7,32,54,.05), 0 28px 56px -32px rgba(7,32,54,.34); }
+.vx .x-tile.x-hi, .vx .x-stat.x-res, .vx .x-rd, .vx .x-tile.x-dk { position: relative; overflow: hidden; }
+.vx.is-active .x-tile.x-hi::after, .vx.is-active .x-stat.x-res::after, .vx.is-active .x-tile.x-dk::after, .vx.is-active .x-call::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none;
+  background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0));
+  transform: skewX(-18deg); animation: vxShine 1.5s cubic-bezier(.6,0,.2,1) 1.6s 1 both;
+}
+.vx.is-active .x-tile.x-dk::after, .vx.is-active .x-call::after { background: linear-gradient(100deg, rgba(159,187,214,0), rgba(159,187,214,.28), rgba(159,187,214,0)); }
+@keyframes vxShine { 0% { left: -60%; } 100% { left: 130%; } }
+
+/* results glow softly */
+.vx .x-green, .vx .x-stat.x-res b { text-shadow: 0 0 28px rgba(19,139,15,.22); }
+
+/* the call card: a gentle breathing light so the eye lands on it */
+.vx .x-call { overflow: hidden; box-shadow: 0 30px 70px -30px rgba(7,32,54,.6); }
+.vx .x-call::before { content: ''; position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(31,106,168,.55), rgba(31,106,168,0) 70%); animation: vxBreathe 5s ease-in-out infinite; }
+.vx .x-call > * { position: relative; z-index: 1; }
+@keyframes vxBreathe { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+
+/* QR: corner marks and a slow scan line, in VCP blue */
+.vx .x-qrbox .qr-scan { display: block !important; left: 34px !important; right: 34px !important; top: 34px; height: 4px !important; background: #1f6aa8 !important;
+  box-shadow: 0 0 18px rgba(31,106,168,.7), 0 0 44px rgba(31,106,168,.35) !important; opacity: .55; animation: vxScan 3.2s ease-in-out infinite; }
+@keyframes vxScan { 0%,100% { transform: translateY(0); } 50% { transform: translateY(372px); } }
+
+/* ---------- navy slides: aurora ---------- */
+.vx-navy::after { display: none; }
+.vx-navy .vx-bg { overflow: hidden; background:
+    radial-gradient(55% 60% at 85% 0%, rgba(31,106,168,.55), rgba(31,106,168,0) 70%),
+    radial-gradient(45% 55% at 0% 100%, rgba(31,106,168,.20), rgba(31,106,168,0) 70%),
+    radial-gradient(40% 40% at 55% 60%, rgba(11,66,114,.45), rgba(11,66,114,0) 70%),
+    linear-gradient(160deg, #0a2a47 0%, #072036 55%, #051726 100%); }
+.vx-navy .vx-bg::before { content: ''; position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 80px 80px; -webkit-mask-image: radial-gradient(75% 70% at 70% 30%, #000, transparent 80%); mask-image: radial-gradient(75% 70% at 70% 30%, #000, transparent 80%); }
+.vx-navy .vx-bg::after { content: ''; position: absolute; width: 900px; height: 900px; right: -200px; top: -320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(159,187,214,.22), rgba(159,187,214,0) 65%); animation: vxOrb 14s ease-in-out infinite alternate; }
+@keyframes vxOrb { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-220px,160px,0); } }
+.vx-navy::before { display: none; }
+.vx-navy .t .a .wi { background: linear-gradient(95deg, #9fbbd6 10%, #e3eef8 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.vx-navy .x-cav, .vx-navy .x-cav b { color: rgba(255,255,255,.8) !important; }
+.vx-navy .card { background: rgba(13,44,71,.72); border-color: rgba(159,187,214,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 30px 60px -36px rgba(0,0,0,.6); }
+
+/* statement slides on navy: bigger, centred, lit */
+.vx-navy .t.c { text-shadow: 0 0 60px rgba(31,106,168,.35); }
+
+/* ---------- title slide (navy hero with Shaun) ---------- */
+.vx.x-hero .x-live-logo { top: 120px; width: 230px; }
+.vx.x-hero .x-live-t { top: 330px; width: 1060px; font-size: 80px !important; color: #fff !important; }
+.vx.x-hero .x-live-k { top: 790px; color: #cfe0f0; }
+.vx.x-hero .x-live-k i { background: #3ccf36; box-shadow: 0 0 0 0 rgba(60,207,54,.5); animation: vxLive 2s ease-out infinite; }
+@keyframes vxLive { 0% { box-shadow: 0 0 0 0 rgba(60,207,54,.55); } 100% { box-shadow: 0 0 0 18px rgba(60,207,54,0); } }
+.vx.x-hero .x-live-d { top: 850px; color: rgba(255,255,255,.72); }
+.vx.x-hero .x-hero-img { position: absolute; right: 150px; top: 170px; width: 540px; height: 660px; border-radius: 28px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(159,187,214,.25), 0 50px 100px -40px rgba(0,0,0,.7), 0 0 120px -20px rgba(31,106,168,.55); }
+.vx.x-hero .x-hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+.vx.x-hero .x-hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,32,54,0) 60%, rgba(7,32,54,.55) 100%); }
+.vx.x-hero .x-hero-tag { position: absolute; right: 190px; top: 760px; z-index: 2; padding: 16px 24px; border-radius: 14px; background: rgba(255,255,255,.96);
+  box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); font: 650 24px/1.2 var(--font); color: #072036; }
+.vx.x-hero .x-hero-tag span { display: block; font-weight: 400; font-size: 20px; color: #3d5166; margin-top: 4px; }
+.vx.x-hero .x-hero-ring { position: absolute; right: 90px; top: 110px; width: 660px; height: 780px; border-radius: 40px; border: 1px solid rgba(159,187,214,.25); pointer-events: none; }
+
+/* ---------- the transition sweep, re-enabled in VCP light ---------- */
+#sweep { display: block !important; background: linear-gradient(100deg, transparent 0%, rgba(159,187,214,0) 36%, rgba(159,187,214,.28) 47%, rgba(255,255,255,.75) 50%, rgba(159,187,214,.28) 53%, rgba(159,187,214,0) 64%, transparent 100%) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vx::before, .vx-navy .vx-bg::after, .vx .x-call::before, .vx .x-qrbox .qr-scan, .vx.x-hero .x-live-k i { animation: none !important; }
+  .vx.is-active .x-tile.x-hi::after, .vx.is-active .x-stat.x-res::after, .vx.is-active .x-tile.x-dk::after, .vx.is-active .x-call::after { display: none; }
+}
+/* Title slide v2 (25 Dec): eyebrow, one-font headline, chips, larger framed photo */
+.vx.x-hero .x-live-logo { top: 110px; width: 210px; }
+.vx.x-hero .x-live-eb { position: absolute; left: 140px; top: 268px; margin: 0; font: 700 22px/1 var(--font); letter-spacing: .22em; text-transform: uppercase; color: #8fd18b; }
+.vx.x-hero .x-live-t { top: 318px; width: 1000px; font-size: 78px !important; line-height: 1.08 !important; letter-spacing: -.01em; }
+.vx.x-hero .x-live-t .a { font: inherit !important; color: #9fc4e8 !important; font-style: normal !important; }
+.vx.x-hero .x-live-k { top: 760px; font-size: 28px; }
+.vx.x-hero .x-live-chips { position: absolute; left: 140px; top: 818px; display: flex; gap: 14px; }
+.vx.x-hero .x-live-chips span { padding: 14px 22px; border-radius: 999px; border: 1px solid rgba(159,196,232,.35); background: rgba(255,255,255,.06); font: 600 22px/1 var(--font); color: #e6eff8; }
+.vx.x-hero .x-hero-ring { right: 96px; top: 96px; width: 640px; height: 820px; border-radius: 44px; border: 1px solid rgba(159,196,232,.3); background: linear-gradient(160deg, rgba(159,196,232,.16), rgba(159,196,232,0) 55%); }
+.vx.x-hero .x-hero-img { right: 136px; top: 136px; width: 560px; height: 700px; border-radius: 30px; box-shadow: 0 40px 90px -30px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); }
+.vx.x-hero .x-hero-img img { object-position: 50% 12%; filter: contrast(1.06) saturate(1.05); }
+.vx.x-hero .x-hero-img::after { background: linear-gradient(180deg, rgba(7,32,54,0) 55%, rgba(7,32,54,.7) 100%); }
+.vx.x-hero .x-hero-tag { right: 176px; top: 730px; left: auto; padding: 18px 26px; border-radius: 16px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); font-size: 28px; }
+.vx.x-hero .x-hero-tag em { display: block; margin-top: 8px; font: 600 17px/1 var(--font); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: #138b0f; }
