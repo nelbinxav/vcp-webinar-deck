@@ -1,10 +1,10 @@
 # Deck feedback, 28 December 2026
 
-**Order:** Shaun edits first and confirms when finished, tonight (28 December). The team then does the second list on top of Shaun's version.
+**Order:** Shaun makes the first round of edits first and confirms when finished, tonight (28 December). Both lists below come after that, on top of Shaun's version.
 
 Nothing below has been changed in the deck yet. Slide numbers are the original 55-slide numbering.
 
-## 1. Shaun: answers and own edits
+## 1. Questions for Shaun, after Shaun's own edits
 - [ ] **9** `s-proof`: the marketing agency's name, owner photo and logo.
 - [ ] **27** `s-number` (begin with the end in mind): better numbers. Are £5m, £9.09m, £10.1m and £1.68m right, or which should replace them?
 - [ ] **28** `s-repair`: name the case: company, client name, logo.

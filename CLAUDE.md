@@ -3,10 +3,10 @@
 You are helping Shaun Walsh, founder of VCP Group, edit his webinar deck. Assume no coding background: explain in plain English, make the change yourself, then show the result.
 
 ## Start here
-1. Read `FACTS.md` and `FEEDBACK.md`.
+1. Read `FACTS.md`.
 2. Run the one-time setup and the build (see Build), then open `deck/deck/index.html` in Chrome for Shaun.
-3. Ask what Shaun wants to change. Make those edits first, one at a time: edit, build, look at the slide, show Shaun.
-4. Then go through list 1 in `FEEDBACK.md`, one question at a time. "Skip" is a fine answer: leave the item unticked.
+3. Ask what Shaun wants to change. Make those edits one at a time: edit, build, look at the slide, show Shaun.
+4. This round is for Shaun's own edits only. `FEEDBACK.md` is the team's list for afterwards: do not work through it or raise it unless Shaun asks.
 5. The live session is Tuesday 29 December 2026, 11:00 UK. Put wording, names and numbers before big redesigns.
 
 ## Where things are
@@ -40,7 +40,7 @@ It prints the slide count, and `MISSING` or `LINT` lines for anything to fix. A 
 ## Finish here
 When Shaun says the edits are finished:
 1. Build once more: no `MISSING` or `LINT` lines. Look through every slide for cut-off or overlapping text.
-2. Tick off what was done in `FEEDBACK.md`. Under "Shaun's changes" at the bottom, list each slide changed, added, merged or removed, and any question still open.
+2. In `FEEDBACK.md`, under "Shaun's changes" at the bottom, list each slide changed, added, merged or removed, and any question still open.
 3. Commit.
 4. Make a zip of the whole folder on the Desktop, named `vcp-webinar-deck_shaun-edits.zip`. Leave out `.venv`.
-5. Tell Shaun to send the zip in the WhatsApp group tonight with the word "done". The team then does list 2 and updates https://deck.joinvcp.com/. Nothing Shaun does here changes the live deck.
+5. Tell Shaun to send the zip in the WhatsApp group tonight with the word "done". The team then does the remaining edits and updates https://deck.joinvcp.com/. Nothing Shaun does here changes the live deck.
